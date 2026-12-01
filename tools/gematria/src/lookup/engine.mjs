@@ -44,9 +44,20 @@ export function parseImport(text,filename='phrases.txt'){
   const clean=text.replace(/^\uFEFF/,'');
   if(/\.json$/i.test(filename)){
     let data;try{data=JSON.parse(clean)}catch{throw new Error('The import is not valid JSON.');}
-    if(data?.format!=='gn-phrase-list'||data.version!==1||!Array.isArray(data.phrases))throw new Error('Use a version 1 gn-phrase-list JSON file or a plain .txt list.');
-    if(data.name!==undefined&&(typeof data.name!=='string'||data.name.length>80))throw new Error('Collection name must be text up to 80 characters.');
-    name=data.name||name;rows=data.phrases;
+    if(data?.format==='gematria-notebook'&&data.version===1){
+      if(!Array.isArray(data.notes)||data.notes.length>100)throw new Error('Notebook backups must contain up to 100 entries.');
+      name='My notebook phrases';rows=[];
+      for(const note of data.notes){
+        if(!note||typeof note.title!=='string'||typeof note.phrases!=='string'||note.phrases.length>50000||(note.body!==undefined&&typeof note.body!=='string'))throw new Error('The notebook backup has an invalid research entry.');
+        const rules=(note.options?.digits==='add'?'digits added':'digits ignored')+(note.options?.s10?' / S=10':'');
+        const context=`Notebook: ${note.title}. Original rules: ${rules}. Lookup recalculates with standard charts. ${note.body??''}`.slice(0,LIMITS.context);
+        for(const phrase of note.phrases.split(/\r\n|\n|\r/))rows.push({phrase,source:note.source??'',context});
+      }
+    }else{
+      if(data?.format!=='gn-phrase-list'||data.version!==1||!Array.isArray(data.phrases))throw new Error('Use a version 1 phrase-list or notebook-backup JSON file, or a plain .txt list.');
+      if(data.name!==undefined&&(typeof data.name!=='string'||data.name.length>80))throw new Error('Collection name must be text up to 80 characters.');
+      name=data.name||name;rows=data.phrases;
+    }
   }else if(/\.txt$/i.test(filename)){rows=clean.split(/\r\n|\n|\r/);}
   else throw new Error('Choose a plain .txt file or a gn-phrase-list .json file.');
   if(rows.length>LIMITS.rows)throw new Error('Import is limited to 20,000 lines/entries.');

@@ -58,7 +58,7 @@
     review.addEventListener('click',()=>{
       researchDraft={row,cipher:last.cipher,value:String(row.values[last.cipher])};
       $('research-summary').textContent=row.phrase+' = '+row.values[last.cipher]+' in '+CIPHER_LABELS[last.cipher];
-      $('research-notes').value='';$('research-status').textContent='';$('research-dialog').showModal();
+      $('research-notes').value='';$('research-status').textContent='';prepareNotebookReview();$('research-dialog').showModal();
     });info.append(review);article.append(info);
     const calculations=node('div',undefined,'result-calculations'),grid=node('div',undefined,'cipher-grid');
     for(const cipher of FOUNDATION)grid.append(cipherCard(row,cipher));calculations.append(grid);
@@ -135,13 +135,14 @@
   catch{$('import-status').textContent='Saved import could not be read. The starter corpus remains available.';}
 
   $('research-cancel').addEventListener('click',()=>$('research-dialog').close());
-  $('research-form').addEventListener('submit',e=>{
-    e.preventDefault();if(!researchDraft)return;
-    try{
-      const draft=createHandoff(researchDraft.row,researchDraft.cipher,researchDraft.value,$('research-notes').value);
-      location.href='../notebook/index.html#lookup='+encodeHandoff(draft);
-    }catch(error){$('research-status').textContent='Draft could not be prepared: '+error.message;}
-  });
+  function prepareNotebookReview(){
+  if(!researchDraft)return;
+  try{$('research-open').href='../notebook/index.html#lookup='+encodeHandoff(createHandoff(researchDraft.row,researchDraft.cipher,researchDraft.value,$('research-notes').value));$('research-open').removeAttribute('aria-disabled');$('research-status').textContent='';}
+  catch(error){$('research-open').removeAttribute('href');$('research-open').setAttribute('aria-disabled','true');$('research-status').textContent=error.message;}
+ }
+ $('research-form').addEventListener('submit',event=>{event.preventDefault();prepareNotebookReview();});
+ $('research-notes').addEventListener('input',prepareNotebookReview);
+ $('research-open').addEventListener('click',()=>{if($('research-open').hasAttribute('href'))$('research-dialog').close();});
   $('load-pasted').addEventListener('click',()=>{
     try{
       const next=parseImport($('pasted-list').value,'Pasted list.'+$('paste-format').value);

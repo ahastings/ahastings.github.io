@@ -9,3 +9,14 @@ The public Research Edition Site remains a compatibility origin for earlier book
 The sources tool starts empty and reads only visitor-chosen text/JSON. Private source libraries, captures, browser records and credentials are excluded. Desktop ZIP uses an explicit source whitelist and a synthetic fixture. Payments remain off. WordNet notice and per-source attribution must remain with the lookup.
 
 Maintainable lookup source and tests: tools/gematria. Run npm test there; npm run build regenerates the lookup bundle. Source-search modules remain readable under workbench/sources. The 16 inherited readability/controller tests plus eight source-search checks run against the actual canonical runtime.
+# Workflow preservation
+
+Notebook and source/lookup handoffs use the existing browser-local notebook key and version 1 backup format. Review opens a separate notebook tab so source documents and temporary phrase imports remain loaded in the original tab. Closing or reloading a source tab still clears its documents.
+
+Notebook saves reread the latest records and use Web Locks where available. Other tabs refresh on storage/visibility changes. Stale edits are rejected if the record was changed or removed elsewhere; invalid saved data is left untouched. Browsers without Web Locks use a fresh-read fallback; exact simultaneous writes in those older browsers are not guaranteed to serialize. Backups remain the portable copy of research; different domains and browser profiles have separate storage.
+
+Source search accepts TXT, version 1 gn-documents JSON, and data-only legacy `window.GEMATRIA_CORPUS = JSON;` files (or their plain JSON payload). Legacy scripts are parsed as JSON and never executed. Limits are 10 MB per file/combined, 40 documents, 10,000 pages, and 500,000 characters per page. No private source library is included in this repository.
+
+Number lookup can import a version 1 notebook backup under its existing 1 MB / 20,000 phrase limits. It retains source URLs and up to 600 characters of note context, and recalculates each phrase under the standard selected chart. Original custom calculator rules are described in context rather than silently reused as standard values.
+
+After changes to notebook app/core/store source, run `npm run build` in `tools/gematria` to regenerate the inline notebook runtime and lookup bundle. Tests run with `npm test` from that directory.

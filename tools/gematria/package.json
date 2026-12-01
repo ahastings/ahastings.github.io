@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build": "node build-lookup.mjs"
+    "build": "node build-lookup.mjs && node build-notebook.mjs"
   }
 }

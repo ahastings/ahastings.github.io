@@ -112,9 +112,20 @@ function parseImport(text,filename='phrases.txt'){
   const clean=text.replace(/^\uFEFF/,'');
   if(/\.json$/i.test(filename)){
     let data;try{data=JSON.parse(clean)}catch{throw new Error('The import is not valid JSON.');}
-    if(data?.format!=='gn-phrase-list'||data.version!==1||!Array.isArray(data.phrases))throw new Error('Use a version 1 gn-phrase-list JSON file or a plain .txt list.');
-    if(data.name!==undefined&&(typeof data.name!=='string'||data.name.length>80))throw new Error('Collection name must be text up to 80 characters.');
-    name=data.name||name;rows=data.phrases;
+    if(data?.format==='gematria-notebook'&&data.version===1){
+      if(!Array.isArray(data.notes)||data.notes.length>100)throw new Error('Notebook backups must contain up to 100 entries.');
+      name='My notebook phrases';rows=[];
+      for(const note of data.notes){
+        if(!note||typeof note.title!=='string'||typeof note.phrases!=='string'||note.phrases.length>50000||(note.body!==undefined&&typeof note.body!=='string'))throw new Error('The notebook backup has an invalid research entry.');
+        const rules=(note.options?.digits==='add'?'digits added':'digits ignored')+(note.options?.s10?' / S=10':'');
+        const context=`Notebook: ${note.title}. Original rules: ${rules}. Lookup recalculates with standard charts. ${note.body??''}`.slice(0,LIMITS.context);
+        for(const phrase of note.phrases.split(/\r\n|\n|\r/))rows.push({phrase,source:note.source??'',context});
+      }
+    }else{
+      if(data?.format!=='gn-phrase-list'||data.version!==1||!Array.isArray(data.phrases))throw new Error('Use a version 1 phrase-list or notebook-backup JSON file, or a plain .txt list.');
+      if(data.name!==undefined&&(typeof data.name!=='string'||data.name.length>80))throw new Error('Collection name must be text up to 80 characters.');
+      name=data.name||name;rows=data.phrases;
+    }
   }else if(/\.txt$/i.test(filename)){rows=clean.split(/\r\n|\n|\r/);}
   else throw new Error('Choose a plain .txt file or a gn-phrase-list .json file.');
   if(rows.length>LIMITS.rows)throw new Error('Import is limited to 20,000 lines/entries.');
@@ -268,7 +279,7 @@ const STARTER={"format":"gn-starter-corpus","version":1,"retrievedOn":"2026-12-0
     review.addEventListener('click',()=>{
       researchDraft={row,cipher:last.cipher,value:String(row.values[last.cipher])};
       $('research-summary').textContent=row.phrase+' = '+row.values[last.cipher]+' in '+CIPHER_LABELS[last.cipher];
-      $('research-notes').value='';$('research-status').textContent='';$('research-dialog').showModal();
+      $('research-notes').value='';$('research-status').textContent='';prepareNotebookReview();$('research-dialog').showModal();
     });info.append(review);article.append(info);
     const calculations=node('div',undefined,'result-calculations'),grid=node('div',undefined,'cipher-grid');
     for(const cipher of FOUNDATION)grid.append(cipherCard(row,cipher));calculations.append(grid);
@@ -345,13 +356,14 @@ const STARTER={"format":"gn-starter-corpus","version":1,"retrievedOn":"2026-12-0
   catch{$('import-status').textContent='Saved import could not be read. The starter corpus remains available.';}
 
   $('research-cancel').addEventListener('click',()=>$('research-dialog').close());
-  $('research-form').addEventListener('submit',e=>{
-    e.preventDefault();if(!researchDraft)return;
-    try{
-      const draft=createHandoff(researchDraft.row,researchDraft.cipher,researchDraft.value,$('research-notes').value);
-      location.href='../notebook/index.html#lookup='+encodeHandoff(draft);
-    }catch(error){$('research-status').textContent='Draft could not be prepared: '+error.message;}
-  });
+  function prepareNotebookReview(){
+  if(!researchDraft)return;
+  try{$('research-open').href='../notebook/index.html#lookup='+encodeHandoff(createHandoff(researchDraft.row,researchDraft.cipher,researchDraft.value,$('research-notes').value));$('research-open').removeAttribute('aria-disabled');$('research-status').textContent='';}
+  catch(error){$('research-open').removeAttribute('href');$('research-open').setAttribute('aria-disabled','true');$('research-status').textContent=error.message;}
+ }
+ $('research-form').addEventListener('submit',event=>{event.preventDefault();prepareNotebookReview();});
+ $('research-notes').addEventListener('input',prepareNotebookReview);
+ $('research-open').addEventListener('click',()=>{if($('research-open').hasAttribute('href'))$('research-dialog').close();});
   $('load-pasted').addEventListener('click',()=>{
     try{
       const next=parseImport($('pasted-list').value,'Pasted list.'+$('paste-format').value);

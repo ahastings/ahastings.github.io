@@ -11,6 +11,8 @@ class Element{
   replaceChildren(...children){this.children=children;}
   get options(){return this.children;}
   setAttribute(k,v){this.attributes[k]=v;}
+  removeAttribute(k){delete this.attributes[k];}
+  hasAttribute(k){return k==='href'?!!this.href:k in this.attributes;}
   addEventListener(name,fn){this.listeners[name]=fn;}
   dispatchEvent(event){this.listeners[event.type]?.(event);}
   click(){this.clicks++;this.listeners.click?.({preventDefault(){}});}
@@ -70,8 +72,8 @@ test('corrupt and unavailable storage do not break lookup or in-tab settings',()
 });
 test('exact phrase review reaches the real notebook bridge with accurate Latin source evidence',()=>{
   const b=boot();b.doc.examples[1].click();descendants(b.e.results).find(n=>n.tagName==='button'&&n.textContent==='Review in notebook').click();
-  assert.equal(b.e['research-summary'].textContent,'drug abuse = 589 in Latin');b.e['research-notes'].value='Synthetic lookup QA';submit(b.e['research-form']);
-  const transfer=new URL(b.location.href,'https://gematria-notebook-pilot-2026.ahastings756.chatgpt.site/research/lookup/');assert.equal(transfer.pathname,'/research/notebook/index.html');
+  assert.equal(b.e['research-summary'].textContent,'drug abuse = 589 in Latin');b.e['research-notes'].value='Synthetic lookup QA';b.e['research-notes'].listeners.input();
+  const transfer=new URL(b.e['research-open'].href,'https://gematria-notebook-pilot-2026.ahastings756.chatgpt.site/research/lookup/');assert.equal(transfer.pathname,'/research/notebook/index.html');assert.equal(b.location.href,'https://gematria-notebook-pilot-2026.ahastings756.chatgpt.site/research/lookup/');
   const notebook=makeDocument(read('notebook/index.html'));let replaced='';
   vm.runInNewContext(read('notebook/lookup-bridge.bundle.js'),{...common,...notebookCore,document:notebook,localStorage:b.localStorage,location:{hash:transfer.hash,pathname:transfer.pathname,search:''},history:{replaceState:(_a,_b,url)=>{replaced=url;}}});
   assert.equal(replaced,'/research/notebook/index.html#calculator');assert.equal(notebook.elements.save.clicks,1);assert.equal(notebook.elements.phrases.value,'drug abuse');

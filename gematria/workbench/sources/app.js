@@ -23,7 +23,7 @@ function search(){
    card.append(node('h3',match.title),node('p','Page '+match.page),node('blockquote',match.excerpt));
    if(match.source){const a=node('a','Open source');a.href=match.source;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}
    const button=node('button','Review in notebook');button.type='button';button.disabled=!/[a-z]/i.test(match.query);
-   button.addEventListener('click',()=>{selection=match;$('review-summary').textContent=`${match.query} · ${match.title}, page ${match.page}`;$('review-notes').value='';$('review-status').textContent='';$('source-review').showModal();});
+   button.addEventListener('click',()=>{selection=match;$('review-summary').textContent=`${match.query} · ${match.title}, page ${match.page}`;$('review-notes').value='';$('review-status').textContent='';prepareNotebookReview();$('source-review').showModal();});
    card.append(button);$('source-results').append(card);
   }
  }catch(error){$('search-status').textContent=error.message;}
@@ -32,7 +32,8 @@ $('source-files').addEventListener('change',async event=>{
  try{
   const files=[...event.target.files];if(!files.length)return;
   if(files.length>LIMITS.documents)throw Error('Choose up to 40 files.');
-  const next=[];for(const file of files){if(file.size>LIMITS.fileBytes)throw Error('Each file must be 5 MB or smaller.');next.push(...parseDocuments(await file.text(),file.name));}
+  if(files.reduce((n,file)=>n+file.size,0)>LIMITS.totalBytes)throw Error('Choose up to 10 MB of files at once.');
+  const next=[];for(const file of files){if(file.size>LIMITS.fileBytes)throw Error('Each file must be 10 MB or smaller.');next.push(...parseDocuments(await file.text(),file.name));}
   add(next);
  }catch(error){$('library-status').textContent='Import rejected: '+error.message+' Previously loaded text is unchanged.';}
  finally{event.target.value='';}
@@ -45,8 +46,11 @@ $('paste-form').addEventListener('submit',event=>{
 $('search-form').addEventListener('submit',event=>{event.preventDefault();search();});
 $('clear-library').addEventListener('click',()=>{documents=[];selection=null;library();$('source-results').replaceChildren();$('query-values').replaceChildren();$('search-status').textContent='Loaded text cleared from this tab.';});
 $('cancel-review').addEventListener('click',()=>$('source-review').close());
-$('review-form').addEventListener('submit',event=>{
- event.preventDefault();if(!selection)return;
- try{location.href='../notebook/index.html#lookup='+encodeHandoff(matchDraft(selection,$('review-notes').value));}
- catch(error){$('review-status').textContent=error.message;}
-});
+function prepareNotebookReview(){
+  if(!selection)return;
+  try{$('continue-review').href='../notebook/index.html#lookup='+encodeHandoff(matchDraft(selection,$('review-notes').value));$('continue-review').removeAttribute('aria-disabled');$('review-status').textContent='';}
+  catch(error){$('continue-review').removeAttribute('href');$('continue-review').setAttribute('aria-disabled','true');$('review-status').textContent=error.message;}
+ }
+ $('review-form').addEventListener('submit',event=>{event.preventDefault();prepareNotebookReview();});
+ $('review-notes').addEventListener('input',prepareNotebookReview);
+ $('continue-review').addEventListener('click',()=>{if($('continue-review').hasAttribute('href'))$('source-review').close();});
