@@ -118,6 +118,18 @@
     "plomin": [
       "Cardano Plomin governance upgrade",
       "https://docs.cardano.org/about-cardano/evolution/upgrades/plomin"
+    ],
+    "stellar": [
+      "Stellar: lumens, fees and reserves",
+      "https://developers.stellar.org/docs/learn/fundamentals/lumens"
+    ],
+    "stellarhistory": [
+      "Stellar: founding history",
+      "https://stellar.org/blog/foundation-news/introducing-stellar"
+    ],
+    "xrphistory": [
+      "XRP Ledger: history",
+      "https://xrpl.org/about/history"
     ]
   },
   "pages": [
@@ -308,8 +320,8 @@
     {
       "slug": "ripple-xrp",
       "ticker": "XRP",
-      "name": "Ripple & XRP",
-      "category": "Payments and settlement",
+      "name": "XRP",
+      "category": "Payments networks",
       "title": "Separate the company from the asset.",
       "deck": "Ripple, XRP and the XRP Ledger are related, but they are three different things. The investment question belongs to the asset you can actually own.",
       "verdict": "Company adoption must translate into XRP-specific demand.",
@@ -338,6 +350,43 @@
           "id": "assessment",
           "title": "Evidence worth asking for",
           "body": "<ul><li>A named, operating workflow with XRP’s exact role and recurring volume.</li><li>Inventory and holding-time evidence, rather than a direct conversion of payment notional into market capitalization.</li><li>Current supply/distribution and a transparent account of control and validator-list dependencies.</li></ul><p><strong>Assessment:</strong> XRP is a settlement and liquidity thesis requiring its own evidence. Ripple’s business success can be relevant, but it is not a substitute for token-specific economics.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "stellar",
+      "ticker": "XLM",
+      "name": "Stellar",
+      "category": "Payments networks",
+      "title": "Money across borders.",
+      "deck": "A payments network with a distinct XLM investment case.",
+      "verdict": "Useful payment rails still need token-specific demand.",
+      "summary": "Stellar supports payments and issued assets. XLM pays fees, funds reserves and smart-contract rent. Its historical links to Ripple do not make the networks or assets interchangeable.",
+      "sources": [
+        "stellar",
+        "stellarhistory",
+        "xrphistory"
+      ],
+      "sections": [
+        {
+          "id": "product",
+          "title": "The product",
+          "body": "<p>Stellar is a public network for payments and issued assets. XLM is its native asset, used for transaction fees, account minimum balances and smart-contract rent. These are distinct forms of demand; gross payment value is not the amount of XLM that must be held. <span class=\"citation\"><a href=\"https://developers.stellar.org/docs/learn/fundamentals/lumens\" target=\"_blank\" rel=\"noopener noreferrer\">Stellar: lumens, fees and reserves</a></span></p>"
+        },
+        {
+          "id": "connection",
+          "title": "The connection to Ripple",
+          "body": "<p>Jed McCaleb helped develop the XRP Ledger and later co-founded Stellar. That is a historical connection, not common ownership, a current partnership or a claim that Stellar exists to support XRP. Each network has its own asset and economics. <span class=\"citation\"><a href=\"https://stellar.org/blog/foundation-news/introducing-stellar\" target=\"_blank\" rel=\"noopener noreferrer\">Stellar: founding history</a> · <a href=\"https://xrpl.org/about/history\" target=\"_blank\" rel=\"noopener noreferrer\">XRP Ledger: history</a></span></p>"
+        },
+        {
+          "id": "economics",
+          "title": "The investment test",
+          "body": "<p>The positive hypothesis is that recurring outside payments and applications create durable XLM demand. The adverse case is that efficient, low-cost rails move substantial value using little additional native-token inventory. Issued assets can succeed without proportionate XLM price appreciation.</p><p>Stellar documents the end of protocol inflation in 2019. Existing supply distributions can still change liquid float. A supply cap or low fee alone cannot establish attractive valuation. <span class=\"citation\"><a href=\"https://developers.stellar.org/docs/learn/fundamentals/lumens\" target=\"_blank\" rel=\"noopener noreferrer\">Stellar: lumens, fees and reserves</a></span></p>"
+        },
+        {
+          "id": "next-evidence",
+          "title": "What to measure",
+          "body": "<ul><li>Retained external payment and application activity.</li><li>XLM fees, reserves and rent against required working inventory.</li><li>Foundation distributions, liquid supply and current network authority.</li></ul><p><strong>Assessment:</strong> Study Stellar beside XRP as a payments comparison. Keep their operational facts, risks and token economics separate.</p>"
         }
       ]
     },

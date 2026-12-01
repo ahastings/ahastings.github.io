@@ -1,0 +1,26 @@
+{
+  "retrievedOn": "2026-12-01",
+  "usage": "Unmodified official artwork for editorial identification. No endorsement or affiliation implied.",
+  "assets": [
+    {
+      "file": "midnight.svg",
+      "source": "https://midnight.network/brand-hub/logo-compact-light.svg",
+      "guidelines": "https://midnight.network/brand-hub"
+    },
+    {
+      "file": "midnight-wordmark.svg",
+      "source": "https://midnight.network/brand-hub/logo-light.svg",
+      "guidelines": "https://midnight.network/brand-hub"
+    },
+    {
+      "file": "solana.svg",
+      "source": "https://solana.com/src/img/branding/solanaLogoMark.svg",
+      "guidelines": "https://solana.com/branding"
+    },
+    {
+      "file": "cardano.svg",
+      "source": "https://cardano.org/img/brand-assets/cardano-starburst-white.svg",
+      "guidelines": "https://cardano.org/brand-assets/"
+    }
+  ]
+}
