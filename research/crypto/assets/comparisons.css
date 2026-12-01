@@ -1,0 +1,46 @@
+.group-comparison { min-width: 0; }
+.compare-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: var(--role) var(--panel); }
+.compare-scroll:focus-visible { outline: 2px solid var(--role); outline-offset: -3px; }
+.coin-comparison { width: 100%; min-width: 660px; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: left; font-size: .83rem; line-height: 1.5; }
+.coin-comparison .compare-name-col { width: 22%; }
+.coin-comparison th, .coin-comparison td { padding: 1rem .9rem; vertical-align: middle; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.coin-comparison thead th { color: var(--role); background: var(--panel); font-size: .72rem; font-weight: 600; letter-spacing: .03em; padding-top: .7rem; padding-bottom: .7rem; }
+.coin-comparison tbody th { font-weight: 500; }
+.coin-comparison tbody td { color: var(--muted); }
+.coin-comparison tbody tr:last-child > * { border-bottom: 0; }
+.coin-comparison tbody tr:hover > *, .coin-comparison .is-current > * { background: var(--role-tint); }
+.coin-comparison th:first-child { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+.coin-comparison thead th:first-child { background: var(--panel); z-index: 2; }
+.compare-coin { display: flex; align-items: center; gap: .7rem; color: var(--ink); text-decoration: none; }
+.compare-coin:hover { color: var(--role); }
+.compare-coin:focus-visible { outline: 2px solid var(--role); outline-offset: 5px; }
+.table-coin-logo { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+.compare-coin small { display: block; color: var(--role); font-size: .65rem; margin-top: .2rem; }
+.compare-arrow { color: var(--role); margin-left: auto; font-size: .8rem; }
+.token-source { color: inherit; text-decoration: underline dotted; text-underline-offset: .2rem; }
+.token-source:hover { color: var(--role); }
+.compare-note { margin: 0; padding: .6rem .9rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .65rem; line-height: 1.5; }
+.compare-hint { display: none; margin: 0; padding: .55rem .9rem; color: var(--role); font-size: .7rem; border-bottom: 1px solid var(--line); }
+.comparison-row[hidden] { display: none !important; }
+.inline-comparison { margin: -1rem 0 1.75rem; border: 1px solid var(--line); border-left: 3px solid var(--role); }
+.inline-comparison summary { cursor: pointer; padding: .9rem 1.15rem; color: var(--role); font-size: .85rem; }
+.inline-comparison summary span { color: var(--muted); font-size: .73rem; margin-left: .7rem; }
+.inline-comparison[open] summary { border-bottom: 1px solid var(--line); background: var(--role-tint); }
+.inline-comparison .compare-note { font-size: .68rem; }
+@media (max-width: 1000px) {
+  .compare-hint { display: block; }
+}
+@media (max-width: 600px) {
+  .coin-comparison { min-width: 650px; font-size: .78rem; }
+  .coin-comparison th, .coin-comparison td { padding: .85rem .75rem; }
+  .compare-coin { gap: .55rem; }
+  .table-coin-logo { width: 30px; height: 30px; }
+  .inline-comparison summary span { display: block; margin: .3rem 0 0 1rem; }
+}
+@media print {
+  .compare-scroll { overflow: visible; }
+  .coin-comparison { min-width: 0; font-size: .7rem; }
+  .coin-comparison th:first-child { position: static; }
+  .coin-comparison th, .coin-comparison td, .coin-comparison tbody td { color: #111; background: #fff; }
+  .compare-hint { display: none; }
+}
