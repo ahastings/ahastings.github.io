@@ -1,5 +1,6 @@
 const API=['localhost','127.0.0.1'].includes(location.hostname)?'':'https://gematria-notebook-owner.ahastings756.chatgpt.site';
 const $=selector=>document.querySelector(selector);
+const hubTitle=document.title,hubCanonical=$('#canonical').href;
 const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const ciphers=[['ordinal','Ordinal'],['reduction','Reduction'],['reverse','Reverse ordinal'],['reverseReduction','Reverse reduction']];
 let current=null,archiveCursor=null,archiveBusy=false,requestSerial=0;
@@ -35,7 +36,9 @@ function render(entry){
   renderHistory(entry.context,targets);
   $('#phrase-table').innerHTML=`<table><thead><tr><th scope="col">Calendar phrase</th>${ciphers.map(([,name])=>`<th scope="col">${name}</th>`).join('')}</tr></thead><tbody>${report.phrases.map(row=>`<tr><th scope="row">${escape(row.phrase)}</th>${ciphers.map(([id])=>`<td class="${targets.has(row.values[id])?'hit':''}">${row.values[id]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   $('#number-facts').innerHTML=report.numbers.map(number=>`<div class="fact"><strong>${number.n}</strong><div>${facts(number).map(f=>`<span>${escape(f)}</span>`).join('')}<small>${number.n===0?'Zero has infinitely many positive divisors.':'Factors: '+number.factors.join(', ')}</small></div></div>`).join('');
-  const canonical=`https://armanhastings.com/gematria/?date=${entry.date}`;$('#canonical').href=canonical;document.title=`${info.label} — Daily Gematria | Arman Hastings`;
+  const explicitDate=new URLSearchParams(location.search).get('date')===entry.date;
+  $('#canonical').href=explicitDate?`https://armanhastings.com/gematria/?date=${entry.date}`:hubCanonical;
+  document.title=explicitDate?`${info.label} — Daily Gematria | Arman Hastings`:hubTitle;
   $('#page-status').textContent=entry.date===today()?'Today’s saved edition.':`Reading the saved edition for ${info.label}.`;
 }
 async function loadReport(date){

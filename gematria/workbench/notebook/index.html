@@ -182,16 +182,19 @@ const target=()=>$('#target').value.trim()===''?null:Number($('#target').value);
 function applyDraft(d){if(!d||typeof d.phrases!=='string')return;$('#phrases').value=d.phrases.slice(0,50000);$('#digits').value=d.digits==='add'?'add':'ignore';$('#s10').checked=d.s10===true;$('#target').value=Number.isFinite(d.target)&&d.target>=0?d.target:'';}
 function getDraft(){return {phrases:$('#phrases').value,...options(),target:target()}}
 function showView(view,updateHash=true){
+  const previousView=document.activeElement?.closest('.view');
   if(!['calculator','daily','notebook','methods'].includes(view))view='calculator';active=view;
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==`view-${view}`);
   document.querySelectorAll('[data-view]').forEach(a=>{a.classList.toggle('active',a.dataset.view===view);if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#breadcrumb').textContent=`Workspace / ${{calculator:'Calculator',daily:'Daily numbers',notebook:'Notebook',methods:'Cipher guide'}[view]}`;
   if(updateHash)history.replaceState(null,'',`#${view}`);if(view==='notebook'){refreshNotes();renderNotebook();}if(view==='daily')renderDaily();
+  if(previousView?.hidden){const heading=$(`#view-${view} h1`);heading.setAttribute('tabindex','-1');heading.focus();}
 }
 function table(data,interactive=false,useOptions=options()){
   const t=target(),short={ordinal:'Ord.',reduction:'Red.',reverse:'Rev.',reverseReduction:'Rev. red.'};return `<table><thead><tr><th scope="col">Phrase</th>${CIPHERS.map(c=>`<th scope="col"><span class="full-name">${esc(c.short)}</span><abbr class="short-name" title="${c.label}">${short[c.id]}</abbr>${c.id==='reduction'&&useOptions.s10?'<small>S=10</small>':''}</th>`).join('')}</tr></thead><tbody>${data.map((r,i)=>`<tr><th scope="row">${esc(r.phrase)}</th>${CIPHERS.map(c=>`<td class="${r.values[c.id]===t?'hit':''}">${interactive?`<button type="button" data-row="${i}" data-cipher="${c.id}" class="total-button ${selected.row===i&&selected.cipher===c.id?'selected':''}" aria-label="${esc(r.phrase)}, ${c.label}: ${r.values[c.id]}">${r.values[c.id]}</button>`:r.values[c.id]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function renderCalc(save=true){
+  const focused=document.activeElement,focusRow=focused?.dataset?.row,focusCipher=focused?.dataset?.cipher,focusTarget=focused?.dataset?.target;
   const data=rows();if(selected.row>=data.length)selected.row=0;
   $('#phrase-count').textContent=`${data.length} phrase${data.length===1?'':'s'} · up to 250`;
   $('#rule-badge').textContent=options().s10?'S=10 exception':options().digits==='add'?'Digits added':'Standard';
@@ -200,6 +203,8 @@ function renderCalc(save=true){
   const groups=sharedValues(data),shown=groups.slice(0,12);$('#match-count').textContent=`${groups.length} shared total${groups.length===1?'':'s'}`;
   $('#connections').innerHTML=shown.length?shown.map(([n,hits])=>`<button type="button" class="connection" data-target="${n}"><strong>${n}</strong><span>${hits.slice(0,4).map(h=>`${esc(h.phrase)} <small>· ${esc(h.cipher)}</small>`).join('<br>')}${hits.length>4?`<small> +${hits.length-4} more</small>`:''}</span></button>`).join(''):'<div class="empty compact">No shared totals across different phrases in this list.</div>';
   if(save)persist(KEYS.draft,getDraft());
+  if(focusRow!==undefined)$('#results').querySelector(`[data-row="${focusRow}"][data-cipher="${focusCipher}"]`)?.focus({preventScroll:true});
+  else if(focusTarget!==undefined)$('#connections').querySelector(`[data-target="${focusTarget}"]`)?.focus({preventScroll:true});
 }
 function renderBreakdown(data=rows()){
   const row=data[selected.row];$('#breakdown').hidden=!row;if(!row)return;
@@ -246,6 +251,7 @@ $('#target-clear').addEventListener('click',()=>{$('#target').value='';renderCal
 $('#sample').addEventListener('click',()=>{$('#phrases').value='Love\nSun\nMoon\nEarth';$('#digits').value='ignore';$('#s10').checked=false;$('#target').value=54;selected={row:0,cipher:'ordinal'};renderCalc()});
 $('#clear').addEventListener('click',()=>{$('#phrases').value='';renderCalc();$('#phrases').focus()});
 $('#save').addEventListener('click',()=>openSave());$('#close-dialog').addEventListener('click',()=>$('#save-dialog').close());
+$('#save-dialog').addEventListener('close',()=>{if(active==='notebook'){const opener=[...document.querySelectorAll('#note-list [data-edit]')].find(button=>button.dataset.edit===editing);(opener??$('#search-notes')).focus();}else $('#save').focus();});
 $('#note-source').addEventListener('input',()=>$('#note-source').setCustomValidity(''));
 $('#save-form').addEventListener('submit',async e=>{
  e.preventDefault();if(savingResearch)return;const source=$('#note-source').value.trim();
