@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy & Testing | Gematria Tide</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="../tide-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tide.css">
+</head>
+<body class="tide-page">
+  <a class="tide-skip" href="#main">Skip to privacy controls</a>
+  <header class="tide-header"><div class="tide-header-inner">
+    <a class="tide-brand" href="../"><img src="../tide-mark.svg" alt="" width="38" height="38">Gematria Tide</a>
+    <nav class="tide-nav" aria-label="Main navigation"><a href="../">Tools &amp; reports</a><a href="../feedback/#privacy">Privacy information</a></nav>
+  </div></header>
+  <main class="tide-main" id="main">
+    <p class="tide-eyebrow">FREE · BROWSER-LOCAL CONTROL</p>
+    <h1>Keep testing<br>out of the numbers.</h1>
+    <p class="tide-lead">Exclude your own visits from Gematria Tide’s anonymous page counts. This page itself has no analytics.</p>
+    <section class="tide-panel" aria-labelledby="preference-title">
+      <h2 id="preference-title">This browser</h2>
+      <p id="counting-status" role="status" aria-live="polite">Checking the saved preference…</p>
+      <div class="tide-actions">
+        <button class="tide-button primary" id="exclude-browser" type="button" disabled>Exclude this browser</button>
+        <button class="tide-button" id="restore-counting" type="button" disabled>Remove this browser’s exclusion</button>
+      </div>
+      <p class="tide-quiet">Applies to future page loads on this exact website origin. After excluding, close or reload any Gematria pages that were already open. Do Not Track and Global Privacy Control are still respected if you remove the exclusion.</p>
+    </section>
+    <section class="tide-method">
+      <h2>For every testing browser</h2>
+      <p>Open <a class="long-url" href="./?analytics=off">this testing setup link</a> once in each browser/profile you use for testing. The preference survives ordinary navigation and restarts, until you remove it or clear site storage. Other browsers, private windows and the www address have separate storage.</p>
+      <p>Local previews, the research workbench, and all URLs with query strings or fragments remain excluded. If browser storage is blocked, the loader does not enable measurement.</p>
+      <h3>What this does not do</h3>
+      <p>It does not delete old traffic, identify individual visitors, or change your notebook. It stores only one exclusion flag locally; no account, cookie, payment or new tracking service is added.</p>
+      <p>Old launch counts may include testing. A missing referrer means direct/unknown—not proof that a visit came from a new person. Search Console clicks and external referrals are separate discovery signals.</p>
+      <p><a class="tide-button" href="../">Return to Gematria Tide</a></p>
+    </section>
+    <noscript><p>JavaScript is required to save this preference. This page has no analytics even without JavaScript.</p></noscript>
+  </main>
+  <footer class="tide-footer"><a href="../">Gematria Tide</a><span>Free tools · No account required</span><a href="../feedback/#privacy">Privacy</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

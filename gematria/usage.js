@@ -1,6 +1,18 @@
 // Reuse the portfolio's existing public analytics tag; never send calculator inputs.
 (() => {
   if (!['armanhastings.com', 'www.armanhastings.com'].includes(location.hostname)) return;
+  if (!location.pathname.startsWith('/gematria/')) return;
+  // A one-way setup link excludes this browser on subsequent plain-path visits.
+  // Restore counting only through the explicit control on /gematria/testing/.
+  try {
+    if (new URLSearchParams(location.search).get('analytics') === 'off') {
+      localStorage.setItem('gematria-tide-analytics-opt-out-v1', '1');
+    }
+    if (localStorage.getItem('gematria-tide-analytics-opt-out-v1') === '1') return;
+  } catch {
+    // Fail closed when browser storage is unavailable; never count a failed opt-out.
+    return;
+  }
   if (!new Set(['/gematria/','/gematria/index.html','/gematria/guide/','/gematria/guide/index.html','/gematria/feedback/','/gematria/feedback/index.html','/gematria/dates/','/gematria/dates/index.html']).has(location.pathname)) return;
   if (/^\/gematria\/workbench(?:\/|$)/.test(location.pathname)) return;
   if (location.search || location.hash) return;

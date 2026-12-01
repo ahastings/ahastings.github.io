@@ -2,6 +2,12 @@
 
 Canonical entry: https://armanhastings.com/gematria/
 
+## Keep owner and QA visits out of analytics
+
+Before live browser testing, open https://armanhastings.com/gematria/testing/?analytics=off once in every testing browser/profile. Confirm the page says "Excluded", then close or reload previously open Gematria tabs. The loader reads only the local `gematria-tide-analytics-opt-out-v1` flag before loading the existing beacon, so subsequent plain-path Gematria visits stay excluded. The www origin and private windows have separate storage. Prefer local previews; use `?analytics=off` on live test entry URLs as a fail-safe. HTTP-only checks do not run the analytics beacon.
+
+The testing control page has no analytics and is noindex. Removing the exclusion requires its explicit button; an inbound link cannot re-enable counting. Clearing site storage removes the exclusion along with other origin-local data, so reapply it afterward (do not clear notebook storage just to change counting). Storage errors fail closed. DNT/GPC, unlisted/private-workbench paths, localhost, and query/fragment exclusions remain in force. Already-loaded third-party beacons cannot be recalled; old launch counts cannot be cleaned retroactively.
+
 The workbench front end is in workbench/. The unchanged daily-report page/controller reads the existing public report API and RSS feed on the Notebook report Site. That service retains its protected publisher and schedule.
 
 The public Research Edition Site remains a compatibility origin for earlier bookmarks and browser-local notes. It serves the same workbench snapshot; copy future UI changes from the canonical workbench source and deploy the matching snapshot through Sites. Never silently migrate notebook storage between origins.
