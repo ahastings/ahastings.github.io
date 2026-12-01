@@ -1,6 +1,6 @@
 {
   "retrievedOn": "2026-12-01",
-  "usage": "Unmodified official artwork for editorial identification. No endorsement or affiliation implied.",
+  "usage": "Official project marks and Web3 Icons library artwork used for editorial identification. No endorsement or affiliation implied.",
   "assets": [
     {
       "file": "midnight.svg",
@@ -21,6 +21,76 @@
       "file": "cardano.svg",
       "source": "https://cardano.org/img/brand-assets/cardano-starburst-white.svg",
       "guidelines": "https://cardano.org/brand-assets/"
+    },
+    {
+      "file": "bitcoin.svg",
+      "ticker": "BTC",
+      "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/fa69d7cacf4c819f988523b3190c255c422acbb5/packages/core/src/svgs/tokens/background/BTC.svg",
+      "library": "Web3 Icons",
+      "libraryRepository": "https://github.com/0xa3k5/web3icons",
+      "libraryCommit": "fa69d7cacf4c819f988523b3190c255c422acbb5",
+      "license": "MIT",
+      "sha256": "6d8b1445208440cf1c9284c4ddb4912422a645c25adc91964e7efb6fecd0e00e"
+    },
+    {
+      "file": "bnb.svg",
+      "ticker": "BNB",
+      "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/fa69d7cacf4c819f988523b3190c255c422acbb5/packages/core/src/svgs/tokens/background/BNB.svg",
+      "library": "Web3 Icons",
+      "libraryRepository": "https://github.com/0xa3k5/web3icons",
+      "libraryCommit": "fa69d7cacf4c819f988523b3190c255c422acbb5",
+      "license": "MIT",
+      "sha256": "a3098fbb5559a0419b46228dcf1b13cfa12e58926261ddb9b48a130417a7dc01"
+    },
+    {
+      "file": "raydium.svg",
+      "ticker": "RAY",
+      "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/fa69d7cacf4c819f988523b3190c255c422acbb5/packages/core/src/svgs/tokens/background/RAY.svg",
+      "library": "Web3 Icons",
+      "libraryRepository": "https://github.com/0xa3k5/web3icons",
+      "libraryCommit": "fa69d7cacf4c819f988523b3190c255c422acbb5",
+      "license": "MIT",
+      "sha256": "69b6063a41b2993ee4b8ef62f56bc51149a890fb6f3f1fae4b637267a35bead4"
+    },
+    {
+      "file": "sei.svg",
+      "ticker": "SEI",
+      "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/fa69d7cacf4c819f988523b3190c255c422acbb5/packages/core/src/svgs/tokens/background/SEI.svg",
+      "library": "Web3 Icons",
+      "libraryRepository": "https://github.com/0xa3k5/web3icons",
+      "libraryCommit": "fa69d7cacf4c819f988523b3190c255c422acbb5",
+      "license": "MIT",
+      "sha256": "1b2f12b9dacfc659687ed9e8a1ddac2bb32008aef541c5438d1d8d606e5f5cf1"
+    },
+    {
+      "file": "sui.svg",
+      "ticker": "SUI",
+      "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/fa69d7cacf4c819f988523b3190c255c422acbb5/packages/core/src/svgs/tokens/background/SUI.svg",
+      "library": "Web3 Icons",
+      "libraryRepository": "https://github.com/0xa3k5/web3icons",
+      "libraryCommit": "fa69d7cacf4c819f988523b3190c255c422acbb5",
+      "license": "MIT",
+      "sha256": "92709536646227b17865cc92af1f208801517f4ece8a1fdff0ee26347f394ff7"
+    },
+    {
+      "file": "stellar.svg",
+      "ticker": "XLM",
+      "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/fa69d7cacf4c819f988523b3190c255c422acbb5/packages/core/src/svgs/tokens/background/XLM.svg",
+      "library": "Web3 Icons",
+      "libraryRepository": "https://github.com/0xa3k5/web3icons",
+      "libraryCommit": "fa69d7cacf4c819f988523b3190c255c422acbb5",
+      "license": "MIT",
+      "sha256": "23758813e05c5a8e92c176e1bb776133e5df50ce5f878ed2888e5c3de3ad3a31"
+    },
+    {
+      "file": "xrp.svg",
+      "ticker": "XRP",
+      "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/fa69d7cacf4c819f988523b3190c255c422acbb5/packages/core/src/svgs/tokens/background/XRP.svg",
+      "library": "Web3 Icons",
+      "libraryRepository": "https://github.com/0xa3k5/web3icons",
+      "libraryCommit": "fa69d7cacf4c819f988523b3190c255c422acbb5",
+      "license": "MIT",
+      "sha256": "83cf9910ceb73ad23979f20b2442a3e4f81c75f9e6f1b56e46d6252dc8cfd670"
     }
   ]
 }
