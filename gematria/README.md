@@ -11,6 +11,8 @@ The sources tool starts empty and reads only visitor-chosen text/JSON. Private s
 Maintainable lookup source and tests: tools/gematria. Run npm test there; npm run build regenerates the lookup bundle. Source-search modules remain readable under workbench/sources. The 16 inherited readability/controller tests plus eight source-search checks run against the actual canonical runtime.
 # Workflow preservation
 
+CSV, PNG and notebook-backup exports open a visible save screen with a persistent file link. PNG has an image preview; CSV/JSON has selectable text and a copy fallback. Exports remain local to the browser. Creating a new export replaces the previous link, allowing a minute for an in-progress previous download to finish; closing the save screen does not discard its file. This also preserves a direct user gesture for saving images prepared asynchronously.
+
 Notebook and source/lookup handoffs use the existing browser-local notebook key and version 1 backup format. Review opens a separate notebook tab so source documents and temporary phrase imports remain loaded in the original tab. Closing or reloading a source tab still clears its documents.
 
 Notebook saves reread the latest records and use Web Locks where available. Other tabs refresh on storage/visibility changes. Stale edits are rejected if the record was changed or removed elsewhere; invalid saved data is left untouched. Browsers without Web Locks use a fresh-read fallback; exact simultaneous writes in those older browsers are not guaranteed to serialize. Backups remain the portable copy of research; different domains and browser profiles have separate storage.
