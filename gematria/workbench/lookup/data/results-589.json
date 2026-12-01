@@ -1,0 +1,366 @@
+[
+  {
+    "cipher": "ordinal",
+    "label": "Ordinal",
+    "count": 0,
+    "phrases": []
+  },
+  {
+    "cipher": "reduction",
+    "label": "Reduction",
+    "count": 0,
+    "phrases": []
+  },
+  {
+    "cipher": "reverse",
+    "label": "Reverse ordinal",
+    "count": 0,
+    "phrases": []
+  },
+  {
+    "cipher": "reverseReduction",
+    "label": "Reverse reduction",
+    "count": 0,
+    "phrases": []
+  },
+  {
+    "cipher": "latin",
+    "label": "Latin",
+    "count": 21,
+    "phrases": [
+      {
+        "phrase": "African lily",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "African plant with bright green evergreen leaves and umbels of many usually deep violet-blue flowers",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "African_lily",
+            "wordnetOffset": "12429352",
+            "wordnetLexicalFile": "20",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "Burma padauk",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "tree of India and Burma yielding a wood resembling mahogany",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "Burma_padauk",
+            "wordnetOffset": "12565730",
+            "wordnetLexicalFile": "20",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "contractile organ",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "a bodily organ that contracts",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "contractile_organ",
+            "wordnetOffset": "05289601",
+            "wordnetLexicalFile": "08",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "Declaration of Independence",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "the document recording the proclamation of the second Continental Congress (4 July 1776) asserting the independence of the Colonies from Great Britain",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "Declaration_of_Independence",
+            "wordnetOffset": "06512099",
+            "wordnetLexicalFile": "10",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "Donald Trump",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "us-presidents",
+            "source": "https://www.wikidata.org/wiki/Q22686",
+            "qid": "Q22686",
+            "revision": 2575918370,
+            "context": "President of the United States (2017–2021; since 2025)"
+          }
+        ]
+      },
+      {
+        "phrase": "drug abuse",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "excessive use of drugs",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "drug_abuse",
+            "wordnetOffset": "00947923",
+            "wordnetLexicalFile": "04",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "family Hamamelidaceae",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "comprises genera Hamamelis, Corylopsis, Fothergilla, Liquidambar, Parrotia, and other small genera",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "family_Hamamelidaceae",
+            "wordnetOffset": "12314315",
+            "wordnetLexicalFile": "20",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "genus Amphisbaena",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "type genus of the Amphisbaenidae",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "genus_Amphisbaena",
+            "wordnetOffset": "01683036",
+            "wordnetLexicalFile": "05",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "genus Meleagris",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "type genus of the Meleagrididae: wild and domestic turkeys",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "genus_Meleagris",
+            "wordnetOffset": "01793988",
+            "wordnetLexicalFile": "05",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "ginkgo family",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "constituting the order Ginkgoales; includes the genus Ginkgo and extinct forms",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "ginkgo_family",
+            "wordnetOffset": "11664090",
+            "wordnetLexicalFile": "20",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "gum olibanum",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "an aromatic gum resin obtained from various Arabian or East African trees; formerly valued for worship and for embalming and fumigation",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "gum_olibanum",
+            "wordnetOffset": "14873951",
+            "wordnetLexicalFile": "27",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "Manassa Mauler",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "United States prizefighter who was world heavyweight champion (1895-1983)",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "Manassa_Mauler",
+            "wordnetOffset": "10930591",
+            "wordnetLexicalFile": "18",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "next friend",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "(law) a person who acts on behalf of an infant or disabled person",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "next_friend",
+            "wordnetOffset": "10357207",
+            "wordnetLexicalFile": "18",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "noise conditions",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "the condition of being noisy (as in a communication channel)",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "noise_conditions",
+            "wordnetOffset": "13924536",
+            "wordnetLexicalFile": "26",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "Queen's English",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "English as spoken by educated persons in southern England",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "Queen's_English",
+            "wordnetOffset": "06948260",
+            "wordnetLexicalFile": "10",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "Roger Bannister",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "English runner who in 1954 became the first person to run a mile in less than four minutes (born in 1929)",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "Roger_Bannister",
+            "wordnetOffset": "10833595",
+            "wordnetLexicalFile": "18",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "Sergei Eisenstein",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "Russian film maker who pioneered the use of montage and is considered among the most influential film makers in the history of motion pictures (1898-1948)",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "Sergei_Eisenstein",
+            "wordnetOffset": "10955483",
+            "wordnetLexicalFile": "18",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "shift register",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "(computer science) register in which all bits can be shifted one or more positions to the left or to the right",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "shift_register",
+            "wordnetOffset": "04193552",
+            "wordnetLexicalFile": "06",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "silent person",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "a person who does not talk",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "silent_person",
+            "wordnetOffset": "10039569",
+            "wordnetLexicalFile": "18",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "silicon oxide",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "a white or colorless vitreous insoluble solid (SiO2); various forms occur widely in the earth's crust as quartz or cristobalite or tridymite or lechatelierite",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "silicon_oxide",
+            "wordnetOffset": "15041277",
+            "wordnetLexicalFile": "27",
+            "license": "WordNet-3.0"
+          }
+        ]
+      },
+      {
+        "phrase": "tenor drum",
+        "value": 589,
+        "sources": [
+          {
+            "collectionId": "wordnet-noun-phrases",
+            "source": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+            "context": "any of various drums with small heads",
+            "wordnetVersion": "3.0",
+            "wordnetLemma": "tenor_drum",
+            "wordnetOffset": "04410086",
+            "wordnetLexicalFile": "06",
+            "license": "WordNet-3.0"
+          }
+        ]
+      }
+    ]
+  }
+]

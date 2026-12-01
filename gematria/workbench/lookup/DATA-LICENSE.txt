@@ -1,0 +1,20 @@
+COMBINED CORPUS SOURCE NOTICE
+
+Wikidata structured labels/descriptions: CC0-1.0.
+https://www.wikidata.org/wiki/Wikidata:Licensing
+
+Dictionary collection: transformed fixed sample of WordNet 3.0 multiword nouns.
+The complete upstream copyright/license/disclaimer is in data/WORDNET-LICENSE.txt.
+Source: https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz
+License: https://wordnet.princeton.edu/license-and-commercial-use
+Attribution: Princeton University, WordNet 3.0 (2006); Christiane Fellbaum (1998, ed.),
+WordNet: An Electronic Lexical Database. Cambridge, MA: MIT Press.
+Changes: underscores rendered as spaces; selected 20,000 normalized noun phrases by
+ascending SHA-256; first source synset retained; bounded definition excerpts.
+
+The combined dataset is not all CC0. Version, lemma, noun-file byte offset and source
+archive are retained for each dictionary record. This is source attribution, not an
+endorsement. No user-search frequency claims, generated phrases, competitor database,
+private document library, captures or credentials are included.
+
+This source notice does not relicense the user-owned application code.

@@ -1,0 +1,9 @@
+{
+  "name": "arman-gematria-workbench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node build-lookup.mjs"
+  }
+}

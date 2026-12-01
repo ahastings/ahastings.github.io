@@ -1,0 +1,11 @@
+{
+  "format": "gn-phrase-list",
+  "version": 1,
+  "name": "Small import example",
+  "phrases": [
+    {"phrase":"Donald Trump","source":"https://www.wikidata.org/wiki/Q22686","context":"Example of a canonical personal name; arithmetic does not establish a further connection."},
+    {"phrase":"Sabbath","source":"","context":"Simple user-supplied demonstration phrase; no source claim."},
+    {"phrase":"Love","source":"","context":"A simple user-supplied test phrase; no source claim."},
+    {"phrase":"Sun","source":"https://www.wikidata.org/wiki/Q525","context":"Canonical English name of the Sun."}
+  ]
+}
