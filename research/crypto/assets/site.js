@@ -1,6 +1,24 @@
 'use strict';
 const search=document.querySelector('#research-search');
-if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let count=0;document.querySelectorAll('[data-search]').forEach(card=>{const match=card.dataset.search.toLowerCase().includes(q);card.hidden=!match;if(match)count++;});document.querySelector('#no-results').hidden=count>0;document.querySelector('#search-status').textContent=count+' matching research pages';});}
+if(search){
+  let role='all';
+  const cards=[...document.querySelectorAll('[data-research-role]')];
+  const filters=[...document.querySelectorAll('[data-role-filter]')];
+  function filterResearch(){
+    const q=search.value.trim().toLowerCase();let count=0;
+    cards.forEach(card=>{
+      const match=(role==='all'||card.dataset.researchRole===role)&&card.dataset.search.toLowerCase().includes(q);
+      card.hidden=!match;if(match)count++;
+    });
+    document.querySelectorAll('[data-research-group]').forEach(group=>{group.hidden=![...group.querySelectorAll('[data-research-role]')].some(card=>!card.hidden);});
+    document.querySelector('#no-results').hidden=count>0;
+    document.querySelector('#search-status').textContent=count+' matching '+(count===1?'coin':'coins');
+    filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.roleFilter===role)));
+  }
+  filters.forEach(button=>button.addEventListener('click',()=>{role=button.dataset.roleFilter;filterResearch();}));
+  search.addEventListener('input',filterResearch);
+  filterResearch();
+}
 document.querySelectorAll('.copy-link').forEach(button=>button.addEventListener('click',async()=>{const status=button.parentElement.querySelector('.copy-status');try{await navigator.clipboard.writeText(document.querySelector('link[rel="canonical"]').href);status.textContent='Link copied';}catch{status.textContent='Copy the address from your browser.';}}));
 function revealHash(){if(!location.hash)return;const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!target)return;const panel=target.closest('details');if(panel)panel.open=true;target.scrollIntoView();}window.addEventListener('hashchange',revealHash);revealHash();
 const tocLinks=[...document.querySelectorAll('.contents nav a')];

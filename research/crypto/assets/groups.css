@@ -1,0 +1,65 @@
+.role-privacy { --role: #c3a5ff; --role-tint: #26213c; }
+.role-platforms { --role: #76b9ff; --role-tint: #172a40; }
+.role-payments { --role: #b2b8c4; --role-tint: #272c36; }
+.role-trading { --role: #72dec0; --role-tint: #19342f; }
+.role-exchange { --role: #f0b46d; --role-tint: #382c20; }
+.role-monetary { --role: #f1d46f; --role-tint: #353120; }
+.role-all { --role: #e4e8f2; --role-tint: #2d3444; }
+.group-intro { color: var(--muted); font-size: .95rem; margin: .9rem 0 0; }
+.role-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.6rem; }
+.role-filter { display: inline-flex; align-items: center; gap: .55rem; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--bg); color: var(--ink); font: inherit; font-size: .83rem; cursor: pointer; }
+.role-filter[aria-pressed="true"], .role-filter:hover { background: var(--role-tint); border-color: var(--role); }
+.role-filter:focus-visible { outline: 2px solid var(--role); outline-offset: 3px; }
+.role-dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--role); flex-shrink: 0; }
+.filter-count { color: var(--muted); font-size: .75rem; }
+.research-groups { display: grid; gap: 1rem; }
+.research-group { display: grid; grid-template-columns: 185px minmax(0,1fr); border: 1px solid var(--line); border-left: 4px solid var(--role); background: var(--bg); }
+.role-heading { padding: 1.4rem 1.15rem; background: var(--role-tint); }
+.role-heading h3 { color: var(--role); font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1.4; margin: .6rem 0 .5rem; }
+.role-heading p { color: var(--muted); font-size: .78rem; line-height: 1.5; margin: 0; }
+.role-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--line); min-width: 0; }
+.role-cards[data-count="1"] { grid-template-columns: minmax(0,1fr); }
+.research-group .research-card { position: relative; min-width: 0; padding: 1.25rem; border: 0; gap: .8rem; }
+.research-group .research-card:hover { background: var(--role-tint); }
+.research-group .research-card:focus-visible { outline: 2px solid var(--role); outline-offset: -3px; }
+.research-group .card-name { gap: .85rem; margin: 0; min-width: 0; }
+.research-group .card-logo { width: 48px; height: 48px; }
+.research-group h4 { font-family: var(--serif); font-size: 1.5rem; line-height: 1.25; font-weight: 400; margin: 0 0 .2rem; }
+.research-group .ticker { color: var(--role); font-size: .75rem; }
+.research-group .research-card p { color: var(--muted); font-size: .82rem; line-height: 1.55; margin: 0; padding-right: .8rem; }
+.research-group .card-link { color: var(--role); position: absolute; bottom: .9rem; right: .9rem; font-size: 1rem; }
+.role-cards[data-count="1"] .research-card { display: grid; grid-template-columns: minmax(180px,.8fr) minmax(0,1fr) 1rem; align-items: center; }
+.role-cards[data-count="1"] .card-link { position: static; }
+.comparison-shortcut { display: flex; align-items: center; gap: 1.2rem; padding: 1.3rem 1.5rem; margin-top: 1.5rem; border: 1px solid var(--line); text-decoration: none; }
+.comparison-shortcut > span:last-child { margin-left: auto; }
+.comparison-shortcut strong { font-size: .95rem; font-weight: 500; }
+.comparison-shortcut strong + span { display: block; color: var(--muted); font-size: .8rem; margin-top: .3rem; }
+.comparison-logos { display: flex; align-items: center; gap: .6rem; }
+.comparison-logo { width: 32px; height: 32px; object-fit: contain; }
+.research-group[hidden], .research-card[hidden] { display: none !important; }
+@media (min-width: 1250px) {
+  .role-cards[data-count="4"] { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .research-group { grid-template-columns: 155px minmax(0,1fr); }
+  .role-heading { padding: 1.2rem .9rem; }
+  .role-cards[data-count="1"] .research-card { grid-template-columns: 1fr; }
+  .role-cards[data-count="1"] .card-link { position: absolute; }
+}
+@media (max-width: 600px) {
+  .all-research .section-heading h2 { font-size: 2.4rem; }
+  .role-filter { font-size: .76rem; padding: .6rem .7rem; gap: .4rem; }
+  .research-group { grid-template-columns: minmax(0,1fr); }
+  .role-heading { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .8rem 1rem; }
+  .role-heading h3 { font-size: .87rem; margin: 0; }
+  .role-heading p { margin-left: auto; font-size: .7rem; }
+  .research-group .research-card { padding: 1rem .8rem; }
+  .research-group .card-name { gap: .6rem; }
+  .research-group .card-logo { width: 40px; height: 40px; }
+  .research-group h4 { font-size: 1.2rem; }
+  .research-group .research-card p { font-size: .76rem; }
+  .role-cards[data-count="1"] .research-card { grid-template-columns: minmax(140px,.8fr) minmax(0,1fr); }
+  .comparison-shortcut { gap: .8rem; padding: 1rem; }
+  .comparison-logos { gap: .3rem; }
+  .comparison-logo { width: 25px; height: 25px; }
+}
