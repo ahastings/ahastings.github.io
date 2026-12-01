@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://armanhastings.com/sitemap.xml
+Sitemap: https://armanhastings.com/gematria/sitemap.xml
