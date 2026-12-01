@@ -11,6 +11,20 @@
 .page-category span { padding: 0; color: inherit; }
 .page-category:hover { color: var(--role); text-decoration: underline; text-underline-offset: .2rem; }
 .page-category:focus-visible { outline: 2px solid var(--role); outline-offset: 4px; }
+.group-peers { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem; padding: 1rem 1.15rem; margin: 0 0 1.75rem; border: 1px solid var(--line); border-left: 3px solid var(--role); }
+.peer-label { color: var(--role); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.peer-coins { display: flex; flex-wrap: wrap; gap: .6rem; }
+.peer-coin { display: inline-flex; align-items: center; gap: .7rem; padding: .65rem .8rem; background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: .9rem; line-height: 1.3; }
+.peer-logo { height: 32px; width: 32px; object-fit: contain; flex-shrink: 0; }
+.peer-coin small { display: block; color: var(--role); font-size: .67rem; margin-top: .2rem; }
+.peer-arrow { color: var(--role); font-size: .8rem; }
+.peer-coin:hover { color: var(--ink); background: var(--role-tint); border-color: var(--role); }
+.peer-coin:focus-visible { outline: 2px solid var(--role); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .group-peers { display: block; padding: .9rem; }
+  .peer-coins { margin-top: .7rem; }
+  .peer-coin { gap: .55rem; padding: .6rem .7rem; font-size: .85rem; }
+}
 @media print {
   .page-category { border-color: #555; color: #111; background: transparent; }
 }
