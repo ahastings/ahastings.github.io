@@ -1,9 +1,13 @@
 'use strict';
 const search=document.querySelector('#research-search');
 if(search){
-  let role='all';
   const cards=[...document.querySelectorAll('[data-research-role]')];
   const filters=[...document.querySelectorAll('[data-role-filter]')];
+  function roleFromUrl(){
+    const requested=new URLSearchParams(location.search).get('category');
+    return filters.some(button=>button.dataset.roleFilter===requested)?requested:'all';
+  }
+  let role=roleFromUrl();
   function filterResearch(){
     const q=search.value.trim().toLowerCase();let count=0;
     cards.forEach(card=>{
@@ -15,7 +19,14 @@ if(search){
     document.querySelector('#search-status').textContent=count+' matching '+(count===1?'coin':'coins');
     filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.roleFilter===role)));
   }
-  filters.forEach(button=>button.addEventListener('click',()=>{role=button.dataset.roleFilter;filterResearch();}));
+  filters.forEach(button=>button.addEventListener('click',()=>{
+    role=button.dataset.roleFilter;filterResearch();
+    const url=new URL(location.href);
+    if(role==='all')url.searchParams.delete('category');else url.searchParams.set('category',role);
+    url.hash=role==='all'?'research':'group-'+role;
+    history.replaceState(null,'',url);
+  }));
+  window.addEventListener('popstate',()=>{role=roleFromUrl();filterResearch();revealHash();});
   search.addEventListener('input',filterResearch);
   filterResearch();
 }

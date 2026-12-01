@@ -22,7 +22,7 @@
 .role-dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--role); flex-shrink: 0; }
 .filter-count { color: var(--muted); font-size: .75rem; }
 .research-groups { display: grid; gap: 1rem; }
-.research-group { display: grid; grid-template-columns: 185px minmax(0,1fr); border: 1px solid var(--line); border-left: 4px solid var(--role); background: var(--bg); }
+.research-group { display: grid; grid-template-columns: 185px minmax(0,1fr); border: 1px solid var(--line); border-left: 4px solid var(--role); background: var(--bg); scroll-margin-top: 1.5rem; }
 .role-heading { padding: 1.4rem 1.15rem; background: var(--role-tint); }
 .role-heading h3 { color: var(--role); font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1.4; margin: .6rem 0 .5rem; }
 .role-heading p { color: var(--muted); font-size: .78rem; line-height: 1.5; margin: 0; }
