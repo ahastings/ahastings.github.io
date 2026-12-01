@@ -5,6 +5,15 @@
 .role-exchange { --role: #f0b46d; --role-tint: #382c20; }
 .role-monetary { --role: #f1d46f; --role-tint: #353120; }
 .role-all { --role: #e4e8f2; --role-tint: #2d3444; }
+.brief-page[data-research-role] .brief-hero { border-top: 3px solid var(--role); }
+.page-category-row { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; }
+.page-category { display: inline-flex; align-items: center; gap: .6rem; border: 1px solid var(--role); border-radius: 2rem; padding: .6rem .85rem; background: var(--role-tint); color: var(--role); font-family: var(--sans); font-size: .8rem; font-weight: 500; line-height: 1.4; letter-spacing: normal; text-transform: none; text-decoration: none; }
+.page-category span { padding: 0; color: inherit; }
+.page-category:hover { color: var(--role); text-decoration: underline; text-underline-offset: .2rem; }
+.page-category:focus-visible { outline: 2px solid var(--role); outline-offset: 4px; }
+@media print {
+  .page-category { border-color: #555; color: #111; background: transparent; }
+}
 .group-intro { color: var(--muted); font-size: .95rem; margin: .9rem 0 0; }
 .role-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.6rem; }
 .role-filter { display: inline-flex; align-items: center; gap: .55rem; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--bg); color: var(--ink); font: inherit; font-size: .83rem; cursor: pointer; }
