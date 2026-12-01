@@ -1,4 +1,4 @@
-# Gematria Workbench
+# Gematria Tide
 
 Canonical entry: https://armanhastings.com/gematria/
 
